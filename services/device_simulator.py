@@ -1,4 +1,4 @@
-"""Android Pixel 10 Pro device simulation service."""
+"""Android Pixel 11 series device simulation service."""
 
 import json
 import random
@@ -9,75 +9,15 @@ from dataclasses import dataclass, field
 
 import config
 
-PIXEL_10_PRO_SPECS = {
-    "width": 412,
-    "height": 915,
-    "device_width": 1080,
-    "device_height": 2400,
-    "pixel_ratio": 2.625,
-    "color_depth": 24,
-    "webgl_vendor": "Qualcomm",
-    "webgl_renderer": "Adreno (TM) 750",
-    "platform": "Linux armv8l",
-    "vendor": "Google Inc.",
-    "connection_type": "4g",
-    "effective_type": "4g",
-    "downlink": 10,
-    "rtt": 120,
-    "max_touch_points": 5,
-    "device_memory": 12,
-    "hardware_concurrency": 8,
-}
-
-PIXEL_10_PRO_XL_SPECS = {
-    "width": 412,
-    "height": 919,
-    "device_width": 1344,
-    "device_height": 2992,
-    "pixel_ratio": 3.0,
-    "color_depth": 24,
-    "webgl_vendor": "Qualcomm",
-    "webgl_renderer": "Adreno (TM) 750",
-    "platform": "Linux armv8l",
-    "vendor": "Google Inc.",
-    "connection_type": "4g",
-    "effective_type": "4g",
-    "downlink": 10,
-    "rtt": 115,
-    "max_touch_points": 5,
-    "device_memory": 16,
-    "hardware_concurrency": 8,
-}
-
-PIXEL_10_PRO_FOLD_SPECS = {
-    "width": 360,
-    "height": 808,
-    "device_width": 1080,
-    "device_height": 2424,
-    "pixel_ratio": 3.0,
-    "color_depth": 24,
-    "webgl_vendor": "Qualcomm",
-    "webgl_renderer": "Adreno (TM) 750",
-    "platform": "Linux armv8l",
-    "vendor": "Google Inc.",
-    "connection_type": "4g",
-    "effective_type": "4g",
-    "downlink": 10,
-    "rtt": 115,
-    "max_touch_points": 5,
-    "device_memory": 16,
-    "hardware_concurrency": 8,
-}
-
-PIXEL_9_PRO_SPECS = {
+PIXEL_11_PRO_SPECS = {
     "width": 412,
     "height": 919,
     "device_width": 1280,
     "device_height": 2856,
     "pixel_ratio": 3.0,
     "color_depth": 24,
-    "webgl_vendor": "ARM",
-    "webgl_renderer": "Mali-G715-Immortalis MP7",
+    "webgl_vendor": "Imagination Technologies",
+    "webgl_renderer": "PowerVR CXTP-48-1536",
     "platform": "Linux armv8l",
     "vendor": "Google Inc.",
     "connection_type": "4g",
@@ -86,18 +26,18 @@ PIXEL_9_PRO_SPECS = {
     "rtt": 115,
     "max_touch_points": 5,
     "device_memory": 16,
-    "hardware_concurrency": 8,
+    "hardware_concurrency": 7,
 }
 
-PIXEL_9_PRO_XL_SPECS = {
+PIXEL_11_PRO_XL_SPECS = {
     "width": 412,
     "height": 919,
     "device_width": 1344,
     "device_height": 2992,
     "pixel_ratio": 3.0,
     "color_depth": 24,
-    "webgl_vendor": "ARM",
-    "webgl_renderer": "Mali-G715-Immortalis MP7",
+    "webgl_vendor": "Imagination Technologies",
+    "webgl_renderer": "PowerVR CXTP-48-1536",
     "platform": "Linux armv8l",
     "vendor": "Google Inc.",
     "connection_type": "4g",
@@ -106,18 +46,18 @@ PIXEL_9_PRO_XL_SPECS = {
     "rtt": 115,
     "max_touch_points": 5,
     "device_memory": 16,
-    "hardware_concurrency": 8,
+    "hardware_concurrency": 7,
 }
 
-PIXEL_9_PRO_FOLD_SPECS = {
+PIXEL_11_PRO_FOLD_SPECS = {
     "width": 360,
-    "height": 808,
+    "height": 781,
     "device_width": 1080,
-    "device_height": 2424,
+    "device_height": 2342,
     "pixel_ratio": 3.0,
     "color_depth": 24,
-    "webgl_vendor": "ARM",
-    "webgl_renderer": "Mali-G715-Immortalis MP7",
+    "webgl_vendor": "Imagination Technologies",
+    "webgl_renderer": "PowerVR CXTP-48-1536",
     "platform": "Linux armv8l",
     "vendor": "Google Inc.",
     "connection_type": "4g",
@@ -126,65 +66,35 @@ PIXEL_9_PRO_FOLD_SPECS = {
     "rtt": 115,
     "max_touch_points": 5,
     "device_memory": 16,
-    "hardware_concurrency": 8,
+    "hardware_concurrency": 7,
 }
 
 DEVICE_SPECS_BY_PROFILE: dict[str, dict] = {
-    "pixel_10_pro": PIXEL_10_PRO_SPECS,
-    "pixel_10_pro_xl": PIXEL_10_PRO_XL_SPECS,
-    "pixel_10_pro_fold": PIXEL_10_PRO_FOLD_SPECS,
-    "pixel_9_pro": PIXEL_9_PRO_SPECS,
-    "pixel_9_pro_xl": PIXEL_9_PRO_XL_SPECS,
-    "pixel_9_pro_fold": PIXEL_9_PRO_FOLD_SPECS,
+    "pixel_11_pro": PIXEL_11_PRO_SPECS,
+    "pixel_11_pro_xl": PIXEL_11_PRO_XL_SPECS,
+    "pixel_11_pro_fold": PIXEL_11_PRO_FOLD_SPECS,
 }
 
 DEVICE_BUILDS_BY_PROFILE: dict[str, list[str]] = {
-    "pixel_10_pro": [
-        "AP4A.250405.002",
-        "AP4A.250305.001",
-        "AP4A.250205.004",
-        "AP3A.250105.002",
-        "AP3A.241205.015",
+    "pixel_11_pro": [
+        "CD1A.260714.001.A9",
+        "CD1A.260618.001.C2",
+        "CD1A.260618.001.A7",
     ],
-    "pixel_10_pro_xl": [
-        "AP4A.250405.003",
-        "AP4A.250305.002",
-        "AP4A.250205.005",
-        "AP3A.250105.003",
-        "AP3A.241205.016",
+    "pixel_11_pro_xl": [
+        "CD1A.260714.001.A9",
+        "CD1A.260618.001.C2",
+        "CD1A.260618.001.A7",
     ],
-    "pixel_10_pro_fold": [
-        "AP4A.250405.004",
-        "AP4A.250305.003",
-        "AP4A.250205.006",
-        "AP3A.250105.004",
-        "AP3A.241205.017",
-    ],
-    "pixel_9_pro": [
-        "AP4A.250405.005",
-        "AP4A.250305.004",
-        "AP4A.250205.007",
-        "AP3A.250105.005",
-        "AP3A.241205.018",
-    ],
-    "pixel_9_pro_xl": [
-        "AP4A.250405.006",
-        "AP4A.250305.005",
-        "AP4A.250205.008",
-        "AP3A.250105.006",
-        "AP3A.241205.019",
-    ],
-    "pixel_9_pro_fold": [
-        "AP4A.250405.007",
-        "AP4A.250305.006",
-        "AP4A.250205.009",
-        "AP3A.250105.007",
-        "AP3A.241205.020",
+    "pixel_11_pro_fold": [
+        "CD1A.260714.001.A9",
+        "CD1A.260618.001.C3",
+        "CD1A.260618.001.A9",
     ],
 }
 
 DEVICE_SPECS: dict = DEVICE_SPECS_BY_PROFILE.get(
-    config.DEVICE_PROFILE_NAME, PIXEL_10_PRO_SPECS
+    config.DEVICE_PROFILE_NAME, PIXEL_11_PRO_SPECS
 )
 
 
@@ -198,7 +108,7 @@ def _resolve_profile_name(profile_name: str | None) -> str:
 def get_specs_for_profile(profile_name: str | None) -> dict:
     """Return the screen/GPU/etc spec dict for *profile_name*."""
     resolved = _resolve_profile_name(profile_name)
-    return DEVICE_SPECS_BY_PROFILE.get(resolved, PIXEL_10_PRO_SPECS)
+    return DEVICE_SPECS_BY_PROFILE.get(resolved, PIXEL_11_PRO_SPECS)
 
 
 def luhn_checksum(number: str) -> int:
@@ -250,7 +160,7 @@ def random_build_id(profile_name: str | None = None) -> str:
     resolved = _resolve_profile_name(profile_name)
     builds = DEVICE_BUILDS_BY_PROFILE.get(
         resolved,
-        DEVICE_BUILDS_BY_PROFILE["pixel_10_pro"],
+        DEVICE_BUILDS_BY_PROFILE["pixel_11_pro"],
     )
     return random.choice(builds)
 
@@ -699,12 +609,10 @@ __all__ = [
     "DEVICE_BUILDS_BY_PROFILE",
     "DEVICE_SPECS",
     "DEVICE_SPECS_BY_PROFILE",
-    "PIXEL_9_PRO_FOLD_SPECS",
-    "PIXEL_9_PRO_SPECS",
-    "PIXEL_9_PRO_XL_SPECS",
-    "PIXEL_10_PRO_FOLD_SPECS",
-    "PIXEL_10_PRO_SPECS",
-    "PIXEL_10_PRO_XL_SPECS",
+    "PIXEL_11_PRO_FOLD_SPECS",
+    "PIXEL_11_PRO_SPECS",
+    "PIXEL_11_PRO_XL_SPECS",
     "create_device_profile",
+    "get_specs_for_profile",
     "resolve_emulation_settings",
 ]

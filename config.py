@@ -80,68 +80,36 @@ BOT_HEADER_MEDIA_URL = _env_text(
 )
 
 # ── Device specs – Available device profiles ────────────────────────────────
-# Each preset describes a stock Pixel build that the bot can simulate.
-# Only Pixel devices that qualify for the Google One AI Premium (2 TB)
-# 12-month trial are listed here: the Pixel 9 Pro / 9 Pro XL / 9 Pro Fold and
-# the Pixel 10 Pro / 10 Pro XL / 10 Pro Fold.
+# Each preset describes a stock Pixel 11 series build (Android 17 / SDK 37)
+# that the bot can simulate: Pixel 11 Pro, Pixel 11 Pro XL, and Pixel 11 Pro Fold.
 DEVICE_PRESETS: dict[str, dict[str, str]] = {
     "pixel_11_pro": {
         "model": "Pixel 11 Pro",
         "brand": "google",
         "manufacturer": "Google",
-        "android_version": "16",
-        "android_sdk": "36",
-        "build_id": "AP4A.250405.002",
+        "android_version": "17",
+        "android_sdk": "37",
+        "build_id": "CD1A.260714.001.A9",
         "accept_language": "en-US,en;q=0.9",
         "locale": "en-US",
     },
-    "pixel_10_pro_xl": {
-        "model": "Pixel 10 Pro XL",
+    "pixel_11_pro_xl": {
+        "model": "Pixel 11 Pro XL",
         "brand": "google",
         "manufacturer": "Google",
-        "android_version": "16",
-        "android_sdk": "36",
-        "build_id": "AP4A.250405.003",
+        "android_version": "17",
+        "android_sdk": "37",
+        "build_id": "CD1A.260714.001.A9",
         "accept_language": "en-US,en;q=0.9",
         "locale": "en-US",
     },
-    "pixel_10_pro_fold": {
-        "model": "Pixel 10 Pro Fold",
+    "pixel_11_pro_fold": {
+        "model": "Pixel 11 Pro Fold",
         "brand": "google",
         "manufacturer": "Google",
-        "android_version": "16",
-        "android_sdk": "36",
-        "build_id": "AP4A.250405.004",
-        "accept_language": "en-US,en;q=0.9",
-        "locale": "en-US",
-    },
-    "pixel_9_pro": {
-        "model": "Pixel 9 Pro",
-        "brand": "google",
-        "manufacturer": "Google",
-        "android_version": "16",
-        "android_sdk": "36",
-        "build_id": "AP4A.250405.005",
-        "accept_language": "en-US,en;q=0.9",
-        "locale": "en-US",
-    },
-    "pixel_9_pro_xl": {
-        "model": "Pixel 9 Pro XL",
-        "brand": "google",
-        "manufacturer": "Google",
-        "android_version": "16",
-        "android_sdk": "36",
-        "build_id": "AP4A.250405.006",
-        "accept_language": "en-US,en;q=0.9",
-        "locale": "en-US",
-    },
-    "pixel_9_pro_fold": {
-        "model": "Pixel 9 Pro Fold",
-        "brand": "google",
-        "manufacturer": "Google",
-        "android_version": "16",
-        "android_sdk": "36",
-        "build_id": "AP4A.250405.007",
+        "android_version": "17",
+        "android_sdk": "37",
+        "build_id": "CD1A.260714.001.A9",
         "accept_language": "en-US,en;q=0.9",
         "locale": "en-US",
     },
@@ -255,7 +223,7 @@ def _detect_chrome_version() -> tuple[str, int]:
 
 CHROME_VERSION, CHROME_MAJOR_VERSION = _detect_chrome_version()
 
-# Pool of realistic Pixel 10 Pro user-agent strings.
+# Pool of realistic Pixel 11 Pro user-agent strings.
 # Keep these browser-consistent; avoid WebView-only markers unless the
 # underlying runtime is actually Android WebView.
 USER_AGENT_TEMPLATES = [

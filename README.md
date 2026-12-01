@@ -2,12 +2,12 @@
 
 **Pixel Google One Assistant**
 
-AutoPixel is a Telegram bot that simulates a Pixel device session (Pixel 10 Pro by default, with the rest of the Google One AI Premium-eligible Pixel 9 Pro and Pixel 10 Pro lineup also available), signs in to a Google account, checks Google One / Gemini offer availability, and gives you a modern control panel for session, proxy, IP, and diagnostic tools.
+AutoPixel is a Telegram bot that simulates a Pixel device session (Pixel 11 Pro by default, with the rest of the Pixel 11 Pro series — Pixel 11 Pro XL and Pixel 11 Pro Fold — also available), signs in to a Google account, checks Google One / Gemini offer availability, and gives you a modern control panel for session, proxy, IP, and diagnostic tools.
 
 ## Highlights
 
-- Simulates a fresh Pixel device profile for each login session (defaults to Pixel 10 Pro)
-- Switchable device profiles for the Google One AI Premium 2 TB 12-month-eligible Pixel lineup (Pixel 9 Pro / 9 Pro XL / 9 Pro Fold and Pixel 10 Pro / 10 Pro XL / 10 Pro Fold) via `DEVICE_PROFILE` or, per Telegram user, the new `/device` picker
+- Simulates a fresh Pixel device profile for each login session (defaults to Pixel 11 Pro)
+- Switchable device profiles for the Pixel 11 Pro series (Pixel 11 Pro / 11 Pro XL / 11 Pro Fold) via `DEVICE_PROFILE` or, per Telegram user, the new `/device` picker
 - Supports Gmail and Google Workspace accounts
 - Handles Google sign-in with TOTP / authenticator flow support
 - Can attempt audio captcha solving through `wit.ai` before falling back to manual verification
@@ -44,7 +44,7 @@ This update is meant to make the project easier for first-time users to configur
 
 ## Pixel Promo Region Matrix
 
-As of **March 31, 2026**, Google's official Pixel offer page lists the **Pixel 10 Pro / Pixel 10 Pro XL / Pixel 10 Pro Fold** Google AI Pro promo across the following region groups. Actual eligibility still depends on device purchase + activation, account status, billing profile, and Google's live eligibility checks.
+Google's official Pixel offer page lists Google AI Pro promos across the following region groups for eligible flagship Pixel Pro devices. Actual eligibility still depends on device purchase + activation, account status, billing profile, and Google's live eligibility checks.
 
 | Region Group | Countries / Regions Listed by Google | Notes |
 |---|---|---|
@@ -206,24 +206,21 @@ Notes:
 
 ### Optional device profile
 
-AutoPixel defaults to a **Pixel 10 Pro on Android 16** profile. Only Pixel devices eligible for the Google One AI Premium (2 TB) 12-month trial are bundled — that means the Pixel 9 Pro / 9 Pro XL / 9 Pro Fold and Pixel 10 Pro / 10 Pro XL / 10 Pro Fold. To switch to another preset, set it in `.env`:
+AutoPixel defaults to a **Pixel 11 Pro on Android 17** profile, with the full Pixel 11 Pro series bundled (`pixel_11_pro`, `pixel_11_pro_xl`, and `pixel_11_pro_fold`). To switch to another preset, set it in `.env`:
 
 ```env
-DEVICE_PROFILE=pixel_9_pro
+DEVICE_PROFILE=pixel_11_pro_xl
 ```
 
 Available presets:
 
 | Preset | Device | Android | SDK | GPU | RAM |
 |---|---|---|---|---|---|
-| `pixel_10_pro` (default) | Pixel 10 Pro | 16 | 36 | Adreno 750 | 12 GB |
-| `pixel_10_pro_xl` | Pixel 10 Pro XL | 16 | 36 | Adreno 750 | 16 GB |
-| `pixel_10_pro_fold` | Pixel 10 Pro Fold | 16 | 36 | Adreno 750 | 16 GB |
-| `pixel_9_pro` | Pixel 9 Pro | 16 | 36 | Mali-G715 Immortalis MP7 | 16 GB |
-| `pixel_9_pro_xl` | Pixel 9 Pro XL | 16 | 36 | Mali-G715 Immortalis MP7 | 16 GB |
-| `pixel_9_pro_fold` | Pixel 9 Pro Fold | 16 | 36 | Mali-G715 Immortalis MP7 | 16 GB |
+| `pixel_11_pro` (default) | Pixel 11 Pro | 17 | 37 | PowerVR CXTP-48-1536 | 16 GB |
+| `pixel_11_pro_xl` | Pixel 11 Pro XL | 17 | 37 | PowerVR CXTP-48-1536 | 16 GB |
+| `pixel_11_pro_fold` | Pixel 11 Pro Fold | 17 | 37 | PowerVR CXTP-48-1536 | 16 GB |
 
-Switching the profile changes the simulated user-agent, build IDs, screen metrics, WebGL renderer, RAM, and Client Hints headers so the session matches the chosen device. An unknown value logs a warning and falls back to the default Pixel 10 Pro / Android 16 profile.
+Switching the profile changes the simulated user-agent, build IDs, screen metrics, WebGL renderer, RAM, and Client Hints headers so the session matches the chosen device. An unknown value logs a warning and falls back to the default Pixel 11 Pro / Android 17 profile.
 
 `DEVICE_PROFILE` only sets the **default** for new chats. From inside Telegram you can override it per user without restarting the bot:
 
@@ -328,7 +325,7 @@ This helps distinguish:
 ### Short Description
 
 ```text
-Pixel 10 Pro Google One assistant with login automation, proxy tools, IP diagnostics, and Gemini offer checking.
+Pixel 11 Pro Google One assistant with login automation, proxy tools, IP diagnostics, and Gemini offer checking.
 ```
 
 ### Description

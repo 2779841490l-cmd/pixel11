@@ -34,7 +34,11 @@ from core.proxy_manager import (
     parse_proxy_parts,
     resolve_runtime_proxy_url,
 )
-from services.device_simulator import DEVICE_SPECS as SPECS, DeviceProfile
+from services.device_simulator import (
+    DEVICE_SPECS as SPECS,
+    DeviceProfile,
+    get_specs_for_profile,
+)
 from services.proxy_forwarder import AuthenticatedProxyForwarder
 from services.wit_ai_solver import (
     AudioCaptchaSolveError,
@@ -197,6 +201,7 @@ def build_driver(
     proxy_session_token: str | None = None,
 ) -> webdriver.Chrome:
     """Return a Chrome WebDriver configured for the device profile."""
+    specs = get_specs_for_profile(profile.profile_name)
     runtime_proxy_url = resolve_runtime_proxy_url(proxy_url, proxy_session_token)
     options = uc.ChromeOptions()
     options.page_load_strategy = "eager"
@@ -210,7 +215,7 @@ def build_driver(
     options.add_argument("--disable-gpu")
     options.add_argument("--disable-infobars")
     options.add_argument("--disable-notifications")
-    options.add_argument(f"--window-size={SPECS['width']},{SPECS['height']}")
+    options.add_argument(f"--window-size={specs['width']},{specs['height']}")
     options.add_argument(f"--user-agent={profile.user_agent}")
 
     options.add_argument("--disable-software-rasterizer")
@@ -307,12 +312,12 @@ def build_driver(
         driver.execute_cdp_cmd(
             "Emulation.setDeviceMetricsOverride",
             {
-                "width": SPECS["width"],
-                "height": SPECS["height"],
-                "deviceScaleFactor": SPECS["pixel_ratio"],
+                "width": specs["width"],
+                "height": specs["height"],
+                "deviceScaleFactor": specs["pixel_ratio"],
                 "mobile": True,
-                "screenWidth": SPECS["device_width"],
-                "screenHeight": SPECS["device_height"],
+                "screenWidth": specs["device_width"],
+                "screenHeight": specs["device_height"],
             },
         )
         driver.execute_cdp_cmd(
@@ -334,7 +339,7 @@ def build_driver(
         )
         driver.execute_cdp_cmd(
             "Emulation.setTouchEmulationEnabled",
-            {"enabled": True, "maxTouchPoints": SPECS["max_touch_points"]},
+            {"enabled": True, "maxTouchPoints": specs["max_touch_points"]},
         )
         try:
             driver.execute_cdp_cmd(
